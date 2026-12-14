@@ -1,34 +1,39 @@
-# electron-app
+# electron-updater
 
-An Electron application with React and TypeScript
+A minimal Electron + React + TypeScript app with a working auto-update flow built on [`electron-updater`](https://www.electron.build/auto-update) and GitHub Releases. Use it as a reference for wiring updates into your own app.
 
-## Recommended IDE Setup
+## What it shows
 
-- [VSCode](https://code.visualstudio.com/) + [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) + [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+- Update check on startup (production builds only, after a short delay) and on demand
+- Main-process handlers for `check-for-updates`, `download-update` and `quit-and-install`, exposed to the renderer through IPC
+- Logging with `electron-log` during development, with a forced dev update config for testing
+- `electron-builder` configuration that publishes Windows, macOS and Linux builds to GitHub Releases (`electron-builder.yml`, `dev-app-update.yml`)
+- Step-by-step setup notes in [AUTO_UPDATE_SETUP.md](AUTO_UPDATE_SETUP.md)
 
-## Project Setup
+Releases of this repo ([v1.0.0, v1.0.1](https://github.com/fabwaseem/electron-updater/releases)) were produced with this setup.
 
-### Install
-
-```bash
-$ npm install
-```
-
-### Development
+## Run
 
 ```bash
-$ npm run dev
+npm install
+npm run dev
 ```
 
-### Build
+## Build and publish
 
 ```bash
-# For windows
-$ npm run build:win
-
-# For macOS
-$ npm run build:mac
-
-# For Linux
-$ npm run build:linux
+npm run build:win     # or build:mac, build:linux, build:all
+npm run publish:win   # or publish:mac, publish:linux, publish:all
 ```
+
+Publishing needs a `GH_TOKEN` with permission to create releases, and macOS builds need code signing. Change `owner` and `repo` in `electron-builder.yml` before publishing your own fork. See [AUTO_UPDATE_SETUP.md](AUTO_UPDATE_SETUP.md).
+
+## Related
+
+[electron-starter](https://github.com/fabwaseem/electron-starter) is a fuller template (shadcn/ui, Tailwind) with the same updater.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+Built by [Waseem Anjum](https://fabwaseem.com).
